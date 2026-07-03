@@ -21,19 +21,19 @@ public class DistribuidorRepository implements IDistribuidorRepository, AutoClos
     }
 
     @Override
-    public List<Distribuidor> findByFilters(String razonSocial, String ruc) {
+    public List<Distribuidor> findByFilters(String razondocente, String ruc) {
         String sql = """
-                SELECT IdDistribuidor, RazonSocial, RUC, Telefono, Email, Direccion, Activo
+                SELECT IdDistribuidor, Razondocente, Codigodeldocente, Telefono, Email, Direccion, Activo
                 FROM Distribuidor
-                WHERE RazonSocial LIKE ?
-                  AND RUC          LIKE ?
-                ORDER BY RazonSocial
+                WHERE Razondocente LIKE ?
+                  AND Codigodeldocente         LIKE ?
+                ORDER BY Razondocente
                 """;
         List<Distribuidor> list = new ArrayList<>();
         try (Connection conn = dbConfig.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
-            ps.setString(1, "%" + (razonSocial == null ? "" : razonSocial.trim()) + "%");
+            ps.setString(1, "%" + (razondocente == null ? "" : razondocente.trim()) + "%");
             ps.setString(2, "%" + (ruc         == null ? "" : ruc.trim())         + "%");
 
             try (ResultSet rs = ps.executeQuery()) {
@@ -50,7 +50,7 @@ public class DistribuidorRepository implements IDistribuidorRepository, AutoClos
     @Override
     public void save(Distribuidor d) {
         String sql = """
-                INSERT INTO Distribuidor (RazonSocial, RUC, Telefono, Email, Direccion, Activo)
+                INSERT INTO Datos_de_profesores_que_tienen_deuda (Razondocente, Codigodocente, Telefono, Email, Direccion, Activo)
                 VALUES (?, ?, ?, ?, ?, ?)
                 """;
         try (Connection conn = dbConfig.getConnection();
@@ -71,9 +71,9 @@ public class DistribuidorRepository implements IDistribuidorRepository, AutoClos
     @Override
     public void update(Distribuidor d) {
         String sql = """
-                UPDATE Distribuidor
-                SET RazonSocial = ?,
-                    RUC         = ?,
+                UPDATE Datos_de_profesores_que_tienen_deuda
+                SET Razondocente = ?,
+                    Codigodelprofesor        = ?,
                     Telefono    = ?,
                     Email       = ?,
                     Direccion   = ?,
@@ -134,8 +134,8 @@ public class DistribuidorRepository implements IDistribuidorRepository, AutoClos
     private Distribuidor mapRow(ResultSet rs) throws SQLException {
         return new Distribuidor(
             rs.getInt("IdDistribuidor"),
-            rs.getString("RazonSocial"),
-            rs.getString("RUC"),
+            rs.getString("Razondocente"),
+            rs.getString("Codigodelprofesor"),
             rs.getString("Telefono"),
             rs.getString("Email"),
             rs.getString("Direccion"),

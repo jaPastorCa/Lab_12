@@ -28,8 +28,8 @@ public class DatabaseConfig implements AutoCloseable {
 
             "jdbc:sqlserver://localhost:1433;"
             + "instanceName=SQL_Server;"
-            + "databaseName=lab_12;"
-            + "user=admin;"
+            + "databaseName=ProfesoresDeuda;"
+            + "user=jack;"
             + "password=12345;"
             + "trustServerCertificate=true;"
             + "encrypt=false;";
